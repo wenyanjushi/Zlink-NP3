@@ -53,17 +53,24 @@ data class Np3Recipe(
         CYAN(180f), BLUE(240f), PURPLE(270f), MAGENTA(300f)
     }
 
+    private fun signed(v: Int): String = if (v >= 0) "+$v" else "$v"
+
+    private fun signed1(v: Float): String {
+        val s = String.format(java.util.Locale.US, "%.1f", v)
+        return if (v >= 0f) "+$s" else s
+    }
+
     /** 生成用于配方库列表的一行参数摘要。 */
     fun summary(): String = buildList {
-        add("饱和 ${saturation:+d}")
+        add("饱和 ${signed(saturation)}")
         if (toneCurve != null) {
             add("自定义曲线 ${toneCurvePoints.size} 点")
         } else {
-            add("对比 ${contrast:+d}")
-            if (highlights != 0) add("高光 ${highlights:+d}")
-            if (shadows != 0) add("阴影 ${shadows:+d}")
+            add("对比 ${signed(contrast)}")
+            if (highlights != 0) add("高光 ${signed(highlights)}")
+            if (shadows != 0) add("阴影 ${signed(shadows)}")
         }
-        if (clarity != 0f) add("清晰 ${clarity:+.1f}")
+        if (clarity != 0f) add("清晰 ${signed1(clarity)}")
         val blended = colorBlender.count { (_, v) -> v.hue != 0 || v.chroma != 0 || v.brightness != 0 }
         if (blended > 0) add("混色 $blended 区")
         colorGrading?.let { g ->
