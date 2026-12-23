@@ -43,7 +43,7 @@ object Np3ToCube {
         return sb.toString()
     }
 
-    private fun fmt(v: Float): String = "%.6f".format(Locale.US)
+    private fun fmt(v: Float): String = String.format(Locale.US, "%.6f", v)
 
     private fun transform(recipe: Np3Recipe, r0: Float, g0: Float, b0: Float): FloatArray {
         var r = r0
