@@ -30,7 +30,7 @@ object ExportFrame {
             get() = listOfNotNull(clean(camera), clean(lens))
                 .distinct()
                 .joinToString("  ")
-                .ifBlank { "N-Link" }
+                .ifBlank { "ZLink" }
 
         val specLine: String
             get() = listOfNotNull(clean(focal), clean(aperture), clean(shutter), clean(iso)?.let { "ISO$it" })

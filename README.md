@@ -1,23 +1,33 @@
-# N-Link
+# ZLink-NP3
 
-> 为尼康 Z 系列微单打造的 Android 连接与遥控伴侣 —— 稳定连接 · 极速传图 · 全功能遥控。
+> 尼康 Z 系列微单的 Android 连接与遥控伴侣 —— 稳定连接 · 极速传图 · 全功能遥控 · **云创配方试色**。
 
 ![Android](https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-7F52FF?style=flat-square&logo=kotlin)
 ![minSdk](https://img.shields.io/badge/minSdk-29-00ACC1?style=flat-square)
 ![targetSdk](https://img.shields.io/badge/targetSdk-35-00897B?style=flat-square)
-![Version](https://img.shields.io/badge/version-3.5.0-546E7A?style=flat-square)
+![Version](https://img.shields.io/badge/version-3.5.0%2BNP3-546E7A?style=flat-square)
 
-N-Link 是一款面向尼康 Z 系列微单（Z50II / Z6III / Z8 / Z9 / Zf 等）的开源 Android 应用，打通 **连接 → 浏览 → 传输 → 遥控 → 监看** 的完整链路，以「永不断联」为核心卖点：
+ZLink-NP3 是一款面向尼康 Z 系列微单（Z50II / Z6III / Z8 / Z9 / Zf 等）的开源 Android 应用，打通 **连接 → 浏览 → 传输 → 遥控 → 监看** 的完整链路，以「永不断联」为核心卖点：
 
 - **稳**：BLE 心跳保活 + 前台服务常驻，断线自动重连（< 3s）
 - **快**：USB / WiFi 双高速通道，智能调度与自动回退
 - **全**：照片传输 + 远程快门 + 实时取景 + 参数管理四合一
 - **简**：一次配对、自动恢复、零上手成本
+- **彩**（本分支新增）：**云创配方库** —— 导入 .NP3 云创配方，用自己拍的照片试色，出片只作用于分享副本，不写相机、不动原片
+
+> 本仓库为 [N-Link](https://github.com/Wan-1230/N-link)（MIT）的二开分支，新增云创配方（.NP3）试色能力；连接层与上游完全一致，无任何写相机改动。
 
 ---
 
 ## ✨ 功能特性
+
+### ☁️ 云创配方（.NP3 试色）—— 本分支核心新增
+
+- **配方库**：导入单个 .NP3 / 多个文件 / .zip 包，SHA-256 去重；列表展示配方名、参数摘要（饱和 / 对比 / 高光 / 阴影 / 清晰度 / 自定义曲线点数）与注释；支持收藏、搜索、删除
+- **一屏试色**：在分享页选中云创配方后，预览副本自动套上该配方的色彩风格（参数条 / 白边版式照常叠加），与自备 .cube LUT 互斥、云创优先
+- **只出副本**：试色与导出只作用于分享副本，原图与原片永远不动；配方不写入相机
+- **近似渲染说明**：配方按其数值近似换算为 3D LUT 渲染，锐化 / 清晰度等空间域处理无法由 LUT 表达，与机身直出可能存在差异，最终以机身直出为准
 
 ### 三通道连接
 
@@ -128,7 +138,7 @@ N-Link 是一款面向尼康 Z 系列微单（Z50II / Z6III / Z8 / Z9 / Zf 等�
 ### 构建
 
 ```bash
-cd N-Link
+cd ZLink-NP3
 ./gradlew :app:assembleDebug
 ```
 

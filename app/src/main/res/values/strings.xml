@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">N-Link</string>
+    <string name="app_name">ZLink</string>
     <string name="notification_channel_connection">连接状态</string>
     <string name="notification_channel_transfer">文件传输</string>
     <string name="notification_connection_title">N-Link 已连接</string>

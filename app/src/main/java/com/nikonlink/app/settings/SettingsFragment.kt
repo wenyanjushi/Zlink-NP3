@@ -448,7 +448,7 @@ class SettingsFragment : Fragment(), GlassInsetAware {
             val header = "为尼康 Z 系列微单打造的第三方连接应用：" +
                 "永不断联的双通道连接、高速传输、遥控拍摄与实时监看。\n\n"
             val dialog = NlGlass.dialog(requireContext())
-                .setTitle("关于 N-Link")
+                .setTitle("关于 ZLink")
                 .setMessage(header + "正在读取本机安装包…")
                 .setPositiveButton("确定", null)
                 .create()
@@ -524,10 +524,10 @@ class SettingsFragment : Fragment(), GlassInsetAware {
                         "Q: USB 连接失败 / 完全没反应？\n" +
                         "A: ① 相机 USB 模式设为 MTP / PTP；\n" +
                         "   ② 换一根确认能传数据的 C to C 线（很多充电线不传数据）；\n" +
-                        "   ③ 系统弹窗里允许 N-Link 访问 USB 设备。\n\n" +
+                        "   ③ 系统弹窗里允许 ZLink 访问 USB 设备。\n\n" +
                         "Q: 下载的照片保存在哪？\n" +
-                        "A: 看「设置 → 传输设置 → 默认保存路径」：系统相册（DCIM/N-Link）" +
-                        "或 Download 目录（Download/N-Link）。\n\n" +
+                        "A: 看「设置 → 传输设置 → 默认保存路径」：系统相册（DCIM/ZLink）" +
+                        "或 Download 目录（Download/ZLink）。\n\n" +
                         "Q: NEF（RAW）照片打不开？\n" +
                         "A: 手机自带相册对 NEF 的支持有限。需要 RAW 时可在" +
                         "「设置 → 传输设置 → RAW+JPEG 下载方式」选择成对下载：" +
@@ -1060,7 +1060,7 @@ class SettingsFragment : Fragment(), GlassInsetAware {
     private fun showDisableBackgroundRunDialog() {
         NlGlass.dialog(requireContext())
             .setTitle("关闭后台运行")
-            .setMessage("系统不允许应用自行撤销后台运行权限。请在系统电池设置中把 N-Link 移出「不优化 / 无限制」列表。")
+            .setMessage("系统不允许应用自行撤销后台运行权限。请在系统电池设置中把 ZLink 移出「不优化 / 无限制」列表。")
             .setPositiveButton("去设置") { _, _ ->
                 runCatching {
                     startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
