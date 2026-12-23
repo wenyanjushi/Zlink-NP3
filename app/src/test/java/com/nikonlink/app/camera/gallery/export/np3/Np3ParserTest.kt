@@ -13,19 +13,19 @@ class Np3ParserTest {
     /** 构造 0x180 字节基区合成 NP3（字段偏移与 ssssota/nikon-flexible-color-picture-control 一致） */
     private fun syntheticBase(): ByteArray {
         val b = ByteArray(0x180)
+        b.fill(0x80.toByte()) // 中性值（先填中性值，再写 magic 与名称，避免覆盖）
         b[0] = 0x4E; b[1] = 0x43; b[2] = 0x50; b[3] = 0x00
         "TEST RECIPE".toByteArray(StandardCharsets.US_ASCII)
             .copyInto(b, 0x18, 0, minOf(19, "TEST RECIPE".length))
-        b.fill(0x80) // 中性值
-        b[0x52] = 0x80 // sharpening 0
-        b[0xF2] = 0x80 // mid-range sharpening 0
-        b[0x5C] = 0x80 + 8 // clarity +2.0
-        b[0x110] = 0x80 + 20 // contrast +20
-        b[0x11A] = 0x80 - 10 // highlights -10
-        b[0x124] = 0x80 + 15 // shadows +15
-        b[0x12E] = 0x80 + 5 // white level +5
-        b[0x138] = 0x80 - 5 // black level -5
-        b[0x142] = 0x80 + 12 // saturation +12
+        b[0x52] = 0x80.toByte() // sharpening 0
+        b[0xF2] = 0x80.toByte() // mid-range sharpening 0
+        b[0x5C] = (0x80 + 8).toByte() // clarity +2.0
+        b[0x110] = (0x80 + 20).toByte() // contrast +20
+        b[0x11A] = (0x80 - 10).toByte() // highlights -10
+        b[0x124] = (0x80 + 15).toByte() // shadows +15
+        b[0x12E] = (0x80 + 5).toByte() // white level +5
+        b[0x138] = (0x80 - 5).toByte() // black level -5
+        b[0x142] = (0x80 + 12).toByte() // saturation +12
         return b
     }
 

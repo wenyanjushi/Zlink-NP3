@@ -63,7 +63,17 @@ jobs:
           cat gradle/wrapper/gradle-wrapper.properties
 
       - name: Run unit tests
-        run: bash ./gradlew :app:testDebugUnitTest --no-daemon
+        run: |
+          set +e
+          bash ./gradlew :app:testDebugUnitTest --no-daemon 2>&1 | tee /tmp/gradle-test.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -E "^e: |error:|FAILED|expected:|AssertionError|What went wrong" /tmp/gradle-test.log \
+              | head -25 \
+              | sed 's/%/%25/g' \
+              | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+          exit "$code"
 
       - name: Build APKs
         run: bash ./gradlew :app:assembleDebug :app:assembleRelease --no-daemon

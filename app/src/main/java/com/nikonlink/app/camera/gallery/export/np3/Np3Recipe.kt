@@ -208,7 +208,7 @@ object Np3Parser {
     private fun readComment(bytes: ByteArray, u8: (Int) -> Int): String? {
         val chunk = readCommentChunk(bytes, u8) ?: return null
         val payload = bytes.copyOfRange(BASE_LENGTH + 4, BASE_LENGTH + 4 + chunk.first)
-        val end = payload.indexOf(0).let { if (it < 0) payload.size else it }
+        val end = payload.indexOf(0.toByte()).let { if (it < 0) payload.size else it }
         return String(payload, 0, end, StandardCharsets.UTF_8).takeIf { it.isNotEmpty() }
     }
 
