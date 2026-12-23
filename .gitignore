@@ -1,0 +1,115 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+*.idsig
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Gradle files
+.gradle/
+build/
+.kotlin/
+
+# Local media / reverse-engineering material
+.tmp_bili/
+release_extract/
+.tools/
+videos/
+
+# 发版本地产物与第三方 APK 逆向资料（含解包内容，不入库）
+/dist/
+/_apk_re/
+/tools/apk-analysis/
+
+# 原型构建产物（prototype/build.mjs 零依赖产出的静态站点，源在 prototype/ 下）
+/prototype/dist/
+
+# ── 外部产品调研与竞品分析（依据 docs/CONTRIBUTING.md，一律不入库）──
+# 这些内容只在本地工作副本保留，不随仓库分发。
+/docs/竞品*
+/docs/对比*
+/docs/*竞品*
+/docs/*对标*
+/docs/*横评*
+/research/
+/benchmark/
+/tools/sanitize_*.py
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Android Studio
+*.iml
+.idea/
+.DS_Store
+
+# Log files
+*.log
+
+# Local debugging screenshots / UI dumps
+/a3.xml
+/a4.xml
+/album.xml
+/album2.xml
+/lv.xml
+/lv2.xml
+/live_debug.log
+/*_connection_log*.txt
+/*_wifi_connection_log*.txt
+screen-*.png
+screen_*.png
+
+# 真机/模拟器走查截图目录（本地验收证据，不入库；文档里的引用指向工作区文件）
+/docs/*-shots/
+
+# Signing files
+.signing/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+
+# Environment / secrets
+.env
+*.env
+
+# Memory dumps / captures
+*.hprof
+captures/
+
+# OS-specific files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# External native build
+.cxx/
+.externalNativeBuild/
+/.gradle-home/
+
+# finesse 构建轮换记忆（divergence.md:112 要求 gitignore：本地构建历史非项目资产，
+# 提交只带来 diff 噪音与并行构建合并冲突；stamp 随代码走，log 不随）
+.finesse/
+
+# 本地工具产物与调研抓取，非项目源码，不入库
+.agents/
+.claude/
+.firecrawl/
+agent/
+skills-lock.json
+
+# 需求/调研/台账类文档只在本地维护，不入库（2026-10-20 起）
+docs/

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 云创配方库：导入/收藏/搜索/删除 .NP3，选择当前试色配方（仅本机，不写相机） -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/page_margin"
+        android:paddingTop="@dimen/space_16"
+        android:paddingBottom="@dimen/space_24">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/btnClose"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="返回"
+                android:padding="10dp"
+                android:src="@drawable/ic_close"
+                app:tint="@color/text_primary" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_4"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="云创配方库"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/font_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="@dimen/font_foot" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnImport"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_chip_selected"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/space_16"
+                android:text="导入 .NP3"
+                android:textColor="@color/on_primary"
+                android:textSize="@dimen/font_caption" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card"
+                android:hint="搜索配方名 / 注释"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingHorizontal="@dimen/space_12"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_tertiary"
+                android:textSize="@dimen/font_caption" />
+
+            <TextView
+                android:id="@+id/chipFavorites"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="@dimen/space_8"
+                android:background="@drawable/bg_chip"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/space_12"
+                android:text="仅看收藏"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/font_caption" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/recipeList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_20"
+            android:gravity="center"
+            android:paddingVertical="@dimen/space_20"
+            android:text="还没有配方。点右上角导入 .NP3 文件或 .zip 包。"
+            android:textColor="@color/text_tertiary"
+            android:textSize="@dimen/font_caption" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/module_gap_large"
+            android:lineSpacingExtra="2dp"
+            android:text="说明：配方只在本机用于照片试色与分享副本出片，不会写入相机、不会修改原片。预览由配方数值近似计算，与 Z6III 机内直出可能存在差异，最终以机身直出为准。"
+            android:textColor="@color/text_tertiary"
+            android:textSize="@dimen/font_foot" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
