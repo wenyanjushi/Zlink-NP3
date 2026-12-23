@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets
  * 本实现只做解析，不写回 NP3、不向相机写入任何数据 —— 只用于手机端试色与出片。
  *
  * 布局要点：
- * - 固定基区 0x180 字节，magic "NCP\0"；
+ * - 固定基区 0x188 字节（392B），magic "NCP\0"；
  * - 名称 0x18 起 19 字节 ASCII，以 NUL 结束；
  * - 注释为可选 chunk：0x185/0x186 同为 1 时，0x180 起 4 字节为 payload 长度（偶数字节），
  *   0x184 起为 UTF-8 注释内容，以 NUL 填充；chunk 末尾 4 字节为下一段类型（0x02 = 色调曲线）；
@@ -82,7 +82,7 @@ data class Np3Recipe(
 }
 
 object Np3Parser {
-    private const val BASE_LENGTH = 0x180
+    private const val BASE_LENGTH = 0x188
     private const val TONE_CURVE_EXTENSION_LENGTH = 0x3D2 - BASE_LENGTH
     private const val TONE_CURVE_CHUNK_TYPE = 0x02
 
@@ -104,6 +104,7 @@ object Np3Parser {
     // 以下偏移在「色调曲线段起点」的基础上叠加；无注释 chunk 时起点 = BASE_LENGTH
     private const val OFFSET_TONE_CURVE_POINTS_FROM_START = 0x194 - BASE_LENGTH
     private const val OFFSET_TONE_CURVE_RAW_FROM_START = 0x1CC - BASE_LENGTH
+    // 0x180=blending, 0x182=balance, 0x185/0x186=comment flag, 0x187=tone curve flag，均在 0x188 基区内
 
     private val BLENDER_OFFSETS = intArrayOf(0x14C, 0x14F, 0x152, 0x155, 0x158, 0x15B, 0x15E, 0x161)
     private val GRADING_OFFSETS = intArrayOf(0x170, 0x174, 0x178)

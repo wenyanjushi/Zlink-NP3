@@ -10,9 +10,9 @@ import java.nio.charset.StandardCharsets
 
 class Np3ParserTest {
 
-    /** 构造 0x180 字节基区合成 NP3（字段偏移与 ssssota/nikon-flexible-color-picture-control 一致） */
+    /** 构造 0x188 字节基区合成 NP3（字段偏移与 ssssota/nikon-flexible-color-picture-control 一致） */
     private fun syntheticBase(): ByteArray {
-        val b = ByteArray(0x180)
+        val b = ByteArray(0x188)
         b.fill(0x80.toByte()) // 中性值（先填中性值，再写 magic 与名称，避免覆盖）
         b[0] = 0x4E; b[1] = 0x43; b[2] = 0x50; b[3] = 0x00
         "TEST RECIPE".toByteArray(StandardCharsets.US_ASCII)
@@ -48,7 +48,7 @@ class Np3ParserTest {
     @Test
     fun rejectsInvalidFiles() {
         assertNull(Np3Parser.parse(ByteArray(0)))
-        assertNull(Np3Parser.parse(ByteArray(0x180)))
+        assertNull(Np3Parser.parse(ByteArray(0x188)))
         val badMagic = syntheticBase().also { it[0] = 0x00 }
         assertNull(Np3Parser.parse(badMagic))
     }
