@@ -15,6 +15,8 @@ class Np3ParserTest {
         val b = ByteArray(0x188)
         b.fill(0x80.toByte()) // 中性值（先填中性值，再写 magic 与名称，避免覆盖）
         b[0] = 0x4E; b[1] = 0x43; b[2] = 0x50; b[3] = 0x00
+        // 名称区 19 字节必须先清零（NUL 结尾），否则 0x80 尾巴会被解成乱码
+        for (i in 0x18 until 0x18 + 19) b[i] = 0
         "TEST RECIPE".toByteArray(StandardCharsets.US_ASCII)
             .copyInto(b, 0x18, 0, minOf(19, "TEST RECIPE".length))
         b[0x52] = 0x80.toByte() // sharpening 0
