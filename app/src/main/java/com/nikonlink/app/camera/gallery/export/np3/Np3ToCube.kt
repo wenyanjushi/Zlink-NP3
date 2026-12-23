@@ -129,11 +129,11 @@ object Np3ToCube {
             x = (x - 0.5f) * (1f + c * 0.7f) + 0.5f
         }
         // 高光 / 阴影
-        if (recipe.highlights != 0f) {
+        if (recipe.highlights != 0) {
             val w = smoothstep(0.45f, 1f, x)
             x += recipe.highlights / 100f * 0.30f * w
         }
-        if (recipe.shadows != 0f) {
+        if (recipe.shadows != 0) {
             val w = 1f - smoothstep(0f, 0.55f, x)
             x += recipe.shadows / 100f * 0.30f * w
         }
